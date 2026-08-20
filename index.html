@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Color Lab · 颜色格式对照</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" id="brandMark"></span>
+      <div>
+        <p class="eyebrow">来自桌面 style.css 的对照实验室</p>
+        <h1>CSS Color Lab</h1>
+      </div>
+    </div>
+    <p class="lede">
+      同一块颜色，四种推荐写法并排看：
+      <strong>十六进制</strong>、<strong>RGB</strong>、<strong>HSL</strong>、<strong>OKLCH</strong>。
+      其余格式（named / HWB / Lab / LCH / OKLab）也一并收进图鉴。
+    </p>
+  </header>
+
+  <section class="stage" aria-label="实时对照">
+    <aside class="swatch-panel">
+      <div class="swatch-frame">
+        <div class="checker"></div>
+        <div class="live-swatch" id="liveSwatch"></div>
+      </div>
+      <div class="picker-row">
+        <label class="picker">
+          <span>取色</span>
+          <input type="color" id="colorPicker" value="#347738" />
+        </label>
+        <label class="hex-input">
+          <span>HEX</span>
+          <input type="text" id="hexInput" value="#347738" spellcheck="false" autocomplete="off" />
+        </label>
+      </div>
+      <label class="alpha-row">
+        <div class="alpha-head">
+          <span>透明度 Alpha</span>
+          <b id="alphaLabel">100%</b>
+        </div>
+        <input type="range" id="alphaSlider" min="0" max="100" value="100" />
+      </label>
+      <div class="preset-row" id="presets"></div>
+    </aside>
+
+    <div class="format-grid" id="formatCards">
+      <article class="fmt featured" data-key="hex">
+        <header>
+          <span class="tag rec">推荐</span>
+          <h2>十六进制 HEX</h2>
+        </header>
+        <code class="value" id="outHex">#347738</code>
+        <p class="hint">写给设计稿、图标、复制粘贴最快。带透明用 8 位或 4 位：<code>#RRGGBBAA</code> / <code>#RGBA</code>。</p>
+        <dl class="parts" id="partsHex"></dl>
+        <button type="button" class="copy" data-copy="outHex">复制</button>
+      </article>
+
+      <article class="fmt featured" data-key="rgb">
+        <header>
+          <span class="tag rec">推荐</span>
+          <h2>RGB</h2>
+        </header>
+        <code class="value" id="outRgb">rgb(52 119 56)</code>
+        <p class="hint">通道就是红绿蓝 0–255。现代写法空格分隔，透明写在斜杠后：<code>rgb(r g b / a)</code>。</p>
+        <div class="sliders" id="slidersRgb"></div>
+        <button type="button" class="copy" data-copy="outRgb">复制</button>
+      </article>
+
+      <article class="fmt featured" data-key="hsl">
+        <header>
+          <span class="tag rec">推荐</span>
+          <h2>HSL</h2>
+        </header>
+        <code class="value" id="outHsl">hsl(124 39% 34%)</code>
+        <p class="hint">色相 / 饱和 / 明度，调「更亮一点、更灰一点」很直观。注意：同样的 L，不同色相观感并不均匀。</p>
+        <div class="sliders" id="slidersHsl"></div>
+        <button type="button" class="copy" data-copy="outHsl">复制</button>
+      </article>
+
+      <article class="fmt featured" data-key="oklch">
+        <header>
+          <span class="tag rec">重点推荐</span>
+          <h2>OKLCH</h2>
+        </header>
+        <code class="value" id="outOklch">oklch(52% 0.12 145)</code>
+        <p class="hint">感知均匀：转色相时明度更稳，适合做主题色阶。L 明度、C 彩度、H 色相。</p>
+        <div class="sliders" id="slidersOklch"></div>
+        <button type="button" class="copy" data-copy="outOklch">复制</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="compare" aria-label="HSL 与 OKLCH 色相对比">
+    <div class="section-head">
+      <h2>为什么更建议 OKLCH</h2>
+      <p>下面两条色带都在转一圈色相，明度和彩度固定。HSL 会出现「黄太亮、蓝太暗」；OKLCH 更接近眼睛看到的均匀。</p>
+    </div>
+    <div class="strips">
+      <figure>
+        <figcaption>HSL · <code>hsl(H 90% 55%)</code></figcaption>
+        <div class="strip hsl-strip"></div>
+      </figure>
+      <figure>
+        <figcaption>OKLCH · <code>oklch(70% 0.16 H)</code></figcaption>
+        <div class="strip oklch-strip"></div>
+      </figure>
+    </div>
+    <div class="same-color">
+      <h3>同一颜色 · 四种合法写法</h3>
+      <div class="same-grid" id="sameGrid"></div>
+    </div>
+  </section>
+
+  <section class="atlas" aria-label="全部格式图鉴">
+    <div class="section-head">
+      <h2>style.css 里出现的全部格式</h2>
+      <p>按你笔记里的选择器顺序展开。推荐四项加星，其余用于读懂旧代码或更细的色彩空间。</p>
+    </div>
+    <div class="atlas-grid" id="atlas"></div>
+  </section>
+
+  <section class="notes" aria-label="原笔记对照">
+    <div class="section-head">
+      <h2>你的原笔记 · 语法对照</h2>
+      <p>左边是桌面 <code>style.css</code> 原文，右边是可直接用的写法。红色标注是无效或未完成的部分。</p>
+    </div>
+    <div class="note-cols">
+      <article>
+        <h3>原文</h3>
+        <pre><code>.named{
+    background:skyblue;
+    background-color: transparent;
+}
+
+.hex{
+    background-color: #347738;
+    background:#0f0a;
+}
+
+.rgb{
+    background-color: rgba(230, 59, 122, alpha);
+}
+
+.hsl{
+    background-color: hsl(0, 100%, 50%/0.6);
+}
+
+.hwb{
+    background-color: hwb(hue white black);
+}</code></pre>
+      </article>
+      <article>
+        <h3>可运行写法</h3>
+        <pre><code>.named{
+    background: skyblue;              /* 具名色 */
+    background-color: transparent;    /* 完全透明 */
+}
+
+.hex{
+    background-color: #347738;        /* 6 位 */
+    background: #0f0a;                /* 4 位 = #00ff00aa */
+}
+
+.rgb{
+    background-color: rgb(230 59 122 / 0.7);
+    /* alpha 必须是 0–1 或百分比，不能写单词 alpha */
+}
+
+.hsl{
+    background-color: hsl(0 100% 50% / 0.6);
+    /* 现代语法：空格分隔，斜杠前加空格 */
+}
+
+.hwb{
+    background-color: hwb(12 20% 10%);
+    /* 色相 + 白量 + 黑量 */
+}
+
+.oklch{
+    background-color: oklch(62% 0.19 8);
+}</code></pre>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>CSS Color Lab · 静态页，双击 <code>index.html</code> 即可打开 · 默认色取自笔记里的 <code>#347738</code></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" hidden>已复制</div>
+  <script src="app.js"></script>
+</body>
+</html>
